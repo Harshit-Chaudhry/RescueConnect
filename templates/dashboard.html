@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - PawRescue{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h2>Welcome, {{ user.username }}! 👋</h2>
+        <p>Manage your rescue reports and track their status</p>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('report_animal') }}" class="btn btn-primary">
+            ➕ Report New Animal
+        </a>
+    </div>
+
+    <section class="reports-section">
+        <h3>Your Rescue Reports</h3>
+
+        {% if reports %}
+        <div class="reports-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Animal Type</th>
+                        <th>Location</th>
+                        <th>Condition</th>
+                        <th>Status</th>
+                        <th>Submitted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>{{ report.id }}</td>
+                        <td>{{ report.animal_type }}</td>
+                        <td>{{ report.location }}</td>
+                        <td>{{ report.condition[:50] }}{% if report.condition|length > 50 %}...{% endif %}</td>
+                        <td>
+                            <span class="status-badge status-{{ report.status.lower().replace(' ', '-') }}">
+                                {{ report.status }}
+                            </span>
+                        </td>
+                        <td>{{ report.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>📭 You haven't submitted any rescue reports yet.</p>
+            <a href="{{ url_for('report_animal') }}" class="btn btn-primary">
+                Report Your First Animal
+            </a>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

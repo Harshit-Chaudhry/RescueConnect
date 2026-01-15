@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1>🐾 Welcome to PawRescue</h1>
+        <p class="hero-subtitle">Your trusted platform for animal rescue management</p>
+        <p>Report injured or stray animals and help us save lives together!</p>
+
+        <div class="cta-buttons">
+            {% if session.user_id %}
+            <a href="{{ url_for('report_animal') }}" class="btn btn-primary">Report an Animal</a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">View Dashboard</a>
+            {% else %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <section class="features">
+        <h2>How It Works</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📝</span>
+                <h3>Report Animals</h3>
+                <p>Submit rescue requests with animal details, location, and condition.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">👥</span>
+                <h3>Track Your Reports</h3>
+                <p>View all your submitted reports and their current status.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3>Secure & Private</h3>
+                <p>Your data is protected with password hashing and secure sessions.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Quick Response</h3>
+                <p>Admin team monitors reports 24/7 for rapid rescue operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <h2>Our Impact</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Animals Rescued</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">200+</span>
+                <span class="stat-label">Active Users</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Support Available</span>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
